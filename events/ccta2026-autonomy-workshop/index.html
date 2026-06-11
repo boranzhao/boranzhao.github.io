@@ -99,6 +99,7 @@
     /* Sections */
     section {
       padding: 1.5rem 0;
+	  scroll-margin-top: 60px;
     }
 
     h2 {
@@ -111,6 +112,16 @@
       margin-top: 1rem;
       margin-bottom: 0.5rem;
     }
+	
+	[id] {
+		scroll-margin-top: 60px;
+	}
+	
+	.anchor-offset {
+		position: relative;
+		top: -100px;
+		visibility: hidden;
+	}
 
     .card {
       background: white;
@@ -194,9 +205,10 @@
       padding: 1rem 1.5rem;
       margin-bottom: 1rem;
       box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+	  scroll-margin-top: 60px;
     }
 
-    summary {
+	summary {
       cursor: pointer;
       font-weight: 600;
       font-size: 1.05rem;
@@ -718,7 +730,9 @@
     <h2>Talk Abstracts</h2>
 
     <!-- Kolmanovsky -->
-    <details id="talk1" open>
+	<!-- <div id="talk1" class="anchor-offset"></div> -->
+	
+    <details  id="talk1" open>
       <summary>
         Supervisory Reference Governor Schemes for Model Predictive Controllers
       </summary>
