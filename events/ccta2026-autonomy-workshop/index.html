@@ -363,7 +363,7 @@
 				<td>Ilya Kolmanovsky</td>
 				<td>
 				  <a href="#talk1">
-					Supervisory Reference Governor Schemes for Model Predictive Controllers
+					Supervisory Reference Governor Schemes for Model Predictive Controllers and for Learning-Based Control of Uncertain Systems 
 				  </a>
 				</td>
 			  </tr>
@@ -736,13 +736,14 @@
 	
     <details  id="talk1" open>
       <summary>
-        Supervisory Reference Governor Schemes for Model Predictive Controllers
+        Supervisory Reference Governor Schemes for Model Predictive Controllers and for Learning-Based Control of Uncertain Systems 
       </summary>
 
       <p><strong>Speaker:</strong> Prof. Ilya Kolmanovsky</p>
 
       <p>
-        Reference governors (RGs) are add-on predictive safety supervision algorithms that monitor and modify, when necessary, commands passed to the nominal system to ensure that state and control constraints are satisfied and safety is preserved. This talk will discuss several recent developments in reference governor theory and applications for constrained control, including the use of reference governors as supervisory schemes for Model Predictive Controllers (MPC) to reduce computational time and enlarge the constrained closed-loop region of attraction. In particular, a Computational Governor (CG) will be introduced that maintains feasibility and bounds the suboptimality of MPC warm-start solutions by altering the reference command provided to the inexactly solved MPC problem. Another multi-fidelity RG/MPC scheme will also be presented in which the MPC problem is solved using a low-fidelity model and the solution is accepted or rejected by an RG employing a higher-fidelity model.
+       Reference governors are add-on predictive safety supervision algorithms. They monitor and modify, if it becomes necessary, commands passed to the nominal system to ensure that state and control constraints are satisfied and safety is preserved.  The presentation will touch upon several recent developments in reference governor methods and their applications for constrained control. This will include the use of reference governors as add-on supervisory schemes which augment Model Predictive Control (MPC) to reduce the computational time and enlarge the constrained closed-loop region of attraction.  Along these lines, a Computational Governor (CG) will be introduced which maintains feasibility and bounds the suboptimality of the MPC warm-start by altering the reference command to the inexactly solved MPC problem.  Additionally, a multi-fidelity RG/MPC scheme will be described which allows MPC problem to be solved on a low fidelity model fast while the solution is accepted/rejected by RG employing a higher fidelity model. Finally, an approach to integrate data-driven learning into reference governor design will be described for systems for which an accurate model is unavailable; this approach enables the reference governor to gradually improve command tracking performance through learning while enforcing the constraints during learning and after learning is completed. 
+
       </p>
     </details>
 
