@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCTA 2026 Workshop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f7f9fc;
+    }
+
+    a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #ddd;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 5rem 0 4rem 0;
+      text-align: center;
+      background: linear-gradient(135deg, #0b3d91, #1d70b8);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.15;
+	  font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .hero .subtitle {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 1.5rem 0;
+	  scroll-margin-top: 60px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.2rem;
+      color: #0b3d91;
+    }
+
+    h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+	
+	[id] {
+		scroll-margin-top: 60px;
+	}
+	
+	.anchor-offset {
+		position: relative;
+		top: -100px;
+		visibility: hidden;
+	}
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Organizers */
+    .organizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .organizer-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .organizer-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    /* Schedule table */
+    .schedule-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    th {
+      background: #0b3d91;
+      color: white;
+      padding: 0.5 em;
+      text-align: left;
+    }
+
+    td {
+      padding: 0.5rem;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+	
+	table td:first-child,
+	table th:first-child {
+	  width: 125px;
+	  white-space: nowrap;
+	}
+
+	table td:nth-child(2),
+	table th:nth-child(2) {
+	  width: 190px;
+	  white-space: nowrap;
+	}
+
+    tr:hover {
+      background-color: #f3f7ff;
+    }
+
+    /* Abstracts */
+    details {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+	  scroll-margin-top: 60px;
+    }
+
+	summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    details p {
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b3d91;
+      color: white;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      nav .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div><strong>CCTA 2026 Workshop</strong></div>
+      <ul>
+        <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#abstracts">Talk Abstracts</a></li>
+      <li><a href="#bios">Speaker Bios</a></li>
+    </ul>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1>
+        Control and Learning for Autonomous Systems: Safety, Resilience, and Performance
+      </h1>
+
+      <p style="font-size:1.12rem">
+	  
+        Full-Day Workshop at the IEEE Conference on Control Technology and Applications (CCTA) 2026
+      </p>
+
+      <p class="subtitle" style="font-size:1.12rem">
+        Vancouver · Aug 11, 2026 · 8:30 - 17:00
+      </p>
+    </div>
+  </header>
+
+<!-- Overview -->
+<section id="overview">
+  <div class="container">
+
+    <div class="card">
+
+      <h2>Overview</h2>
+
+      <p style="font-size:1.12rem; line-height:1.9;">
+
+        Autonomous systems are rapidly transforming safety-critical domains
+        such as transportation, environmental monitoring,
+        disaster response, and space exploration. However, enabling autonomous
+        systems to operate safely, reliably, and with high performance in dynamic and
+        uncertain environments remains a major challenge, particularly when
+        real-time decision-making and limited onboard computational resources must be considered.
+        <br><br>
+       This workshop will explore recent advances in control and learning
+		for autonomous systems, with an emphasis on safety-critical control,
+		learning-enabled autonomy, resilient operation under uncertainty, and
+		computationally efficient decision-making. Particular focus will be
+		placed on the development of autonomous systems that can operate
+		safely, resiliently, and with high performance in challenging
+		real-world environments. Topics include, but are not limited to:
+        <br>
+        • Safety-critical and constraint-aware control<br>
+        • Robust, adaptive, and resilient control methods<br>
+        • Learning-enabled planning and control with formal guarantees<br>
+        • Physics-informed and trustworthy AI for autonomous systems<br>
+        • Human-centric and multi-agent autonomy<br>
+        • Computationally efficient onboard planning and decision-making<br>
+        • Autonomous aerospace, robotic, and space systems operating in uncertain environments
+        <br><br>
+        By bringing together researchers from control theory, aerospace engineering, robotics, and
+        machine learning, the workshop
+        aims to bridge the gap between theoretical advances and real-world
+        deployment. Through invited talks and discussions, the workshop will
+        identify emerging challenges and opportunities in developing safe,
+        resilient, and high-performance autonomous systems.
+      </p>
+    </div>
+  </div>
+</section> 
+
+
+  
+  <!-- Schedule -->
+  <section id="schedule">
+    <div class="container">
+      <h2>Schedule</h2>
+
+      <div class="schedule-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Speaker</th>
+              <th>Title</th>
+            </tr>
+          </thead>
+			<tbody>
+			  <!-- Morning Session -->
+			  <tr style="background-color:#e8f0ff; font-weight:600;">
+				<td colspan="3">
+				 Session 1: Advanced Control Methods for Safe and Reliable Systems
+				</td>
+			  </tr>
+			  
+			  <tr>
+			  <td>08:30 – 08:35</td>
+			  <td>Pan Zhao</td>
+			  <td>
+				<strong>Opening Remarks</strong>
+			  </td>
+			  </tr>
+
+			  <tr>
+				<td>08:35 – 9:20</td>
+				<td>Ilya Kolmanovsky</td>
+				<td>
+				  <a href="#talk1">
+					Supervisory Reference Governor Schemes for Model Predictive Controllers and for Learning-Based Control of Uncertain Systems 
+				  </a>
+				</td>
+			  </tr>
+
+			  			  
+			  <tr>
+				<td>9:20 – 10:00</td>
+				<td>Jun Liu</td>
+				<td>
+				  <a href="#talk3">
+					Physics-Informed Neural Certificates for Stability and Control with Formal Guarantees
+				  </a>
+				</td>
+			  </tr>
+			  
+			  <tr>
+				<td>10:00 – 10:30</td>
+				<td>—</td>
+				<td><strong>Coffee Break</strong></td>
+			  </tr>
+
+			  <tr>
+				<td>10:30 – 11:10</td>
+				<td>Hugh H.T. Liu</td>
+				<td>
+				  <a href="#talk2">
+					Physics-Inspired Intelligent Flight Control in the Era of Deep Learning
+				  </a>
+				</td>
+			  </tr>
+
+			  
+			  <tr>
+				<td>11:10 – 11:50</td>
+				<td>Pan Zhao</td>
+				<td>
+				  <a href="#talk4">
+					Safe and Performant Control of Uncertain Systems via Uncertainty Compensation
+				  </a>
+				</td>
+			  </tr>
+
+			  <tr>
+				<td>12:00 – 13:30</td>
+				<td>—</td>
+				<td><strong>Lunch Break</strong></td>
+			  </tr>
+
+			  <!-- Afternoon Session -->
+			  <tr style="background-color:#e8f0ff; font-weight:600;">
+				<td colspan="3">
+				Session 2: Intelligent and Trustworthy Autonomous Systems for Safety-Critical Applications
+				</td>
+			  </tr>
+
+
+			<tr>
+			  <td>13:30 – 14:10</td>
+			  <!--
+			  <td>Brett T. Lopez</td>
+			  <td>
+				<a href="#talk6">
+				  Unlocking Safe & Agile Autonomy: How Reliable Estimation is Yielding New Insights on Control of Autonomous Systems
+				</a>
+			  </td>
+			</tr>
+			
+
+			<tr>
+			  <!-- <td>14:10 – 14:50</td> -->
+			  <td>Karen Leung</td>
+			  <td>
+				<a href="#talk7">
+				  Towards Trusted Human-Centric Autonomy
+				</a>
+			  </td>
+			</tr>
+			
+			 
+
+			<tr>
+			  <td>14:10 – 14:50</td> 
+			  <td>Jie Wang</td>
+			  <td>
+				<a href="#talk8">
+				  Toward Trustworthy AI-Enhanced Autonomy for Field Robots in Unstructured Environments
+				</a>
+			  </td>
+			</tr>
+			
+			<tr>
+				<td>15:00 – 15:30</td> 
+				<td>—</td>
+				<td><strong>Coffee Break</strong></td>
+		    </tr>
+
+			<tr>
+			  <td>15:30 – 16:10</td>  
+			  <td>Robin Chhabra</td>
+			  <td>
+				<a href="#talk9">
+				  Learning to Plan in Orbit: The Next Frontier of Safe Space Manipulation for On-Orbit Servicing Missions
+				</a>
+			  </td>
+			</tr>
+
+			<tr>
+			   <td>16:10 – 16:50</td> 
+			   <! --<td>16:50 – 17:30</td> -->
+			  <td>Youmin Zhang</td>
+			  <td>
+				<a href="#talk5">
+				  Making Autonomous Systems Smarter, Safer, More Reliable and More Resilient
+				</a>
+			  </td>
+			</tr>
+
+			</tbody>
+
+        </table>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Speakers -->
+<section id="speakers">
+  <div class="container">
+
+    <h2>Confirmed Speakers</h2> 
+	
+    <style>
+      .speaker-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2.5rem 2rem;
+        margin-top: 2rem;
+      }
+
+      .speaker-card {
+        text-align: center;
+      }
+
+      .speaker-card img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        transition: transform 0.25s ease;
+      }
+
+      .speaker-card img:hover {
+        transform: scale(1.02);
+      }
+
+      .speaker-name {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .speaker-name a {
+        color: #0b3d91;
+        text-decoration: underline;
+      }
+
+      .speaker-title {
+        margin-top: 0.8rem;
+        font-size: 0.98rem;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .speaker-university {
+        margin-top: 0.8rem;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #111;
+      }
+    </style>
+
+    <div class="speaker-grid">
+
+      <!-- Kolmanovsky -->
+      <div class="speaker-card">
+        <img src="images/Kolmanovsky.jpg" alt="Ilya Kolmanovsky">
+
+        <div class="speaker-name">
+          <a href="#bio-kolmanovsky">Ilya Kolmanovsky</a>
+        </div>
+
+        <div class="speaker-title">
+          Pierre T. Kabamba Collegiate<br>
+          Professor of Aerospace Engineering
+        </div>
+
+        <div class="speaker-university">
+          University of Michigan
+        </div>
+      </div>
+
+      <!-- Zhang -->
+      <div class="speaker-card">
+        <img src="images/Zhang.jpg" alt="Youmin Zhang">
+
+        <div class="speaker-name">
+          <a href="#bio-zhang">Youmin Zhang</a>
+        </div>
+
+        <div class="speaker-title">
+          Professor of Mechanical,<br>
+          Industrial and Aerospace Engineering
+        </div>
+
+        <div class="speaker-university">
+          Concordia University
+        </div>
+      </div>
+
+      <!-- Liu -->
+      <div class="speaker-card">
+        <img src="images/Liu.png" alt="Hugh H.T. Liu">
+
+        <div class="speaker-name">
+          <a href="#bio-liu">Hugh H.T. Liu</a>
+        </div>
+
+        <div class="speaker-title">
+          Professor of Institute for<br>
+          Aerospace Studies
+        </div>
+
+        <div class="speaker-university">
+          University of Toronto
+        </div>
+      </div>
+
+      <!-- Jun Liu -->
+      <div class="speaker-card">
+        <img src="images/Jun Liu.jpg" alt="Jun Liu">
+
+        <div class="speaker-name">
+          <a href="#bio-junliu">Jun Liu</a>
+        </div>
+
+        <div class="speaker-title">
+          Professor of Applied Mathematics
+        </div>
+
+        <div class="speaker-university">
+          University of Waterloo
+        </div>
+      </div>
+
+      <!-- Lopez 
+      <div class="speaker-card">
+        <img src="images/Lopez.jpg" alt="Brett Lopez">
+
+        <div class="speaker-name">
+          <a href="#bio-lopez">Brett Lopez</a>
+        </div>
+
+        <div class="speaker-title">
+          Assistant Professor of<br>
+          Mechanical and Aerospace Engineering
+        </div>
+
+        <div class="speaker-university">
+          University of California, Los Angeles
+        </div>
+      </div> -->
+
+      <!-- Leung -->
+      <div class="speaker-card">
+        <img src="images/Leung.jpg" alt="Karen Leung">
+
+        <div class="speaker-name">
+          <a href="#bio-leung">Karen Leung</a>
+        </div>
+
+        <div class="speaker-title">
+          Assistant Professor of<br>
+          Aeronautics and Astronautics
+        </div>
+
+        <div class="speaker-university">
+          University of Washington
+        </div>
+      </div>
+
+      <!-- Wang -->
+      <div class="speaker-card">
+        <img src="images/Wang.jpeg" alt="Jie Wang">
+
+        <div class="speaker-name">
+          <a href="#bio-wang">Jie Wang</a>
+        </div>
+
+        <div class="speaker-title">
+          Assistant Professor of<br>
+          Mechanical Engineering
+        </div>
+
+        <div class="speaker-university">
+          University of Manitoba
+        </div>
+      </div>
+
+      <!-- Chhabra -->
+      <div class="speaker-card">
+        <img src="images/Chhabra.jpg" alt="Robin Chhabra">
+
+        <div class="speaker-name">
+          <a href="#bio-chhabra">Robin Chhabra</a>
+        </div>
+
+        <div class="speaker-title">
+          Assistant Professor of Mechanical,<br>
+          Industrial, and Mechatronics Engineering
+        </div>
+
+        <div class="speaker-university">
+          Toronto Metropolitan University
+        </div>
+      </div>
+
+      <!-- Zhao -->
+      <div class="speaker-card">
+        <img src="images/Zhao.jpg" alt="Pan Zhao">
+
+        <div class="speaker-name">
+          <a href="#bio-zhao">Pan Zhao</a>
+        </div>
+
+        <div class="speaker-title">
+          Assistant Professor of Aerospace<br>
+          Engineering and Mechanics
+        </div>
+
+        <div class="speaker-university">
+          University of Alabama
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Organizers -->
+  <section id="organizers">
+    <div class="container">
+      <h2>Organizers</h2>
+
+      <div class="organizer-grid">
+
+        <div class="organizer-card">
+          <img src="images/Zhao.jpg" alt="Organizer Photo">
+          <h3>Pan Zhao</h3>
+          <p>University of Alabama</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+ <!-- Talk Abstracts -->
+<section id="abstracts">
+  <div class="container">
+
+    <h2>Talk Abstracts</h2>
+
+    <!-- Kolmanovsky -->
+	<!-- <div id="talk1" class="anchor-offset"></div> -->
+	
+    <details  id="talk1" open>
+      <summary>
+        Supervisory Reference Governor Schemes for Model Predictive Controllers and for Learning-Based Control of Uncertain Systems 
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Ilya Kolmanovsky</p>
+
+      <p>
+       Reference governors are add-on predictive safety supervision algorithms. They monitor and modify, if it becomes necessary, commands passed to the nominal system to ensure that state and control constraints are satisfied and safety is preserved.  The presentation will touch upon several recent developments in reference governor methods and their applications for constrained control. This will include the use of reference governors as add-on supervisory schemes which augment Model Predictive Control (MPC) to reduce the computational time and enlarge the constrained closed-loop region of attraction.  Along these lines, a Computational Governor (CG) will be introduced which maintains feasibility and bounds the suboptimality of the MPC warm-start by altering the reference command to the inexactly solved MPC problem.  Additionally, a multi-fidelity RG/MPC scheme will be described which allows MPC problem to be solved on a low fidelity model fast while the solution is accepted/rejected by RG employing a higher fidelity model. Finally, an approach to integrate data-driven learning into reference governor design will be described for systems for which an accurate model is unavailable; this approach enables the reference governor to gradually improve command tracking performance through learning while enforcing the constraints during learning and after learning is completed. 
+
+      </p>
+    </details>
+
+    
+
+    <!-- Jun Liu -->
+    <details id="talk3" open>
+      <summary>
+        Physics-Informed Neural Certificates for Stability and Control with Formal Guarantees
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Jun Liu</p>
+
+      <p>
+        Neural networks are universal approximators, yet learned models rarely come with rigorous guarantees, and existing statistical learning bounds are often overly conservative and insufficient for certifying correctness of specific solutions. This talk presents a formal verification framework that produces a posteriori error estimates for neural network solutions of partial differential equations arising in systems and control. The framework connects machine learning with rigorous control theory by transforming physics-informed neural models into certifiable computational tools. In particular, the talk examines PDE characterizations arising in stability and contraction analysis, control synthesis, and estimation for nonlinear dynamical systems. By combining formal verification tools with theoretically derived estimates, the framework rigorously bounds approximation errors and translates them into provable guarantees of stability and safety, enabling verification of regions of attraction, construction of provably correct stabilizing neural feedback controllers, and development of neural state estimators with rigorous error bounds.
+      </p>
+    </details>
+	
+	<!-- Hugh Liu -->
+    <details id="talk2" open>
+      <summary>
+        Physics-Inspired Intelligent Flight Control in the Era of Deep Learning
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Hugh H.T. Liu</p>
+
+      <p>
+        The rapid technological advancement in UAVs, robotics, and AI has created significant opportunities for emerging applications, while also introducing new challenges regarding the trustworthiness of intelligent systems in safety-critical aviation domains. This talk discusses learning-based intelligent flight control from the perspective of safe and reliable autonomy. After a brief overview of AI in UAV control, the presentation focuses on two major themes: safe-learning and self-supervised learning, and deep learning with hard constraints. The objective is to develop model-based, learning-enhanced flight control strategies that leverage recent AI advances while preserving the safety and validation advantages of classical control design. Recent work will be illustrated through a case study involving slung payload control with variable-length cables.
+      </p>
+    </details>
+
+    <!-- Zhao -->
+    <details id="talk4" open>
+      <summary>
+        Safe and Performant Control of Uncertain Systems via Uncertainty Compensation
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Pan Zhao</p>
+
+      <p>
+        Real-world systems often operate under safety constraints in uncertain environments subject to unknown parameters, unmodeled dynamics, and external disturbances. This talk presents recent advances in safe and performant control of uncertain systems through a holistic integration of uncertainty estimation and compensation (UEC) with constraint-aware control schemes including Model Predictive Control (MPC), reference governors, and control barrier functions. The presentation will also introduce an adaptive parameter-varying framework that can potentially be applied to the control of high-dimensional nonlinear systems subject to large uncertainties.
+      </p>
+    </details>
+
+    
+    <!-- Lopez 
+    <details id="talk6" open>
+      <summary>
+        Unlocking Safe & Agile Autonomy: How Reliable Estimation is Yielding New Insights on Control of Autonomous Systems
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Brett Lopez</p>
+
+      <p>
+        The ultimate objective for autonomous systems is safe and agile operation anytime and anywhere, yet reliable deployment in previously unseen real-world environments remains difficult due to implicit environmental assumptions and ad hoc subsystem design. This talk presents recent progress toward achieving agile autonomy for safe deployment in perceptually challenging and unstructured environments. In particular, the presentation discusses how advances in reliable odometry estimation are enabling new developments in nonlinear control, trajectory planning, and high-level decision-making for autonomous systems operating in challenging conditions. Results from extensive field testing across DARPA and Army Research Laboratory projects involving underground and forest environments on aerial, wheeled, and legged robotic platforms will be presented, along with lessons learned and future research directions.
+      </p>
+    </details> -->
+
+    <!-- Leung -->
+    <details id="talk7" open>
+      <summary>
+        Towards Trusted Human-Centric Autonomy
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Karen Leung</p>
+
+      <p>
+        Autonomous robots are becoming increasingly common in everyday environments, yet building systems that can safely and fluently interact with humans in a trustworthy manner remains a major challenge. This talk discusses how human interaction data can be leveraged to learn models that describe human behavior and improve the safety and fluency of robot planning and control. The presentation will cover recent work combining data-driven methods with control-theoretic models to learn interpretable models of safe human-robot vehicle interactions, methods for modeling and inferring multi-agent responsibility for collision avoidance, and deep generative models for robot planning capable of incorporating learned interaction behaviors to produce safe and efficient autonomous actions.
+      </p>
+    </details>
+
+    <!-- Wang -->
+    <details id="talk8" open>
+      <summary>
+        Toward Trustworthy AI-Enhanced Autonomy for Field Robots in Unstructured Environments
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Jie Wang</p>
+
+      <p>
+        This talk focuses on trustworthy AI-enhanced autonomy for mobile robots and autonomous vehicles operating in uncertain, dynamic, and unstructured environments. The central theme is that high-performance autonomy should rely not only on learning, but also on principled integration of data-driven adaptation, physics-based modeling, uncertainty awareness, formal safety mechanisms, and real-world validation. The presentation will discuss Gaussian-process-enhanced model predictive control methods for improved dynamics prediction and safer decision-making under constraints, with representative applications including off-road mobile robot path tracking and mixed human-autonomous vehicle platooning. Ongoing work on agricultural robots, cold-region field robots, and safe crowd navigation will also be discussed, including uncertainty-aware augmentation, adaptive speed scheduling, and safety filtering for robust and field-ready autonomy.
+      </p>
+    </details>
+
+    <!-- Chhabra -->
+    <details id="talk9" open>
+      <summary>
+        Learning to Plan in Orbit: The Next Frontier of Safe Space Manipulation for On-Orbit Servicing Missions
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Robin Chhabra</p>
+
+      <p>
+        This talk explores learning-enabled planning and control for On-Orbit Servicing (OOS) missions in which autonomous space manipulators must operate under uncertainty, limited sensing, and strict safety constraints. The presentation introduces a unified framework integrating geometric control on matrix Lie groups with learning-based planning to enable safe, robust, and computationally efficient orbital manipulation. The framework leverages globally valid motion representations to avoid singularities while incorporating perception-aware uncertainty into planning and decision-making through Twin-Delayed Deep Deterministic (TD3) policy gradient methods. Simulation results demonstrating the potential of these techniques for next-generation autonomous space operations will also be presented.
+      </p>
+    </details>
+	
+	<!-- Zhang -->
+    <details id="talk5" open>
+      <summary>
+        Making Autonomous Systems Smarter, Safer, More Reliable and More Resilient
+      </summary>
+
+      <p><strong>Speaker:</strong> Prof. Youmin Zhang</p>
+
+      <p>
+        Although Fault Detection and Diagnosis (FDD) and Fault-Tolerant Control (FTC) have been extensively studied for decades, recent catastrophic failures such as the Boeing 737 MAX8 crashes have highlighted the continuing need for safer and more resilient autonomous systems. Meanwhile, UAVs, autonomous cars, robots, and other autonomous vehicles are experiencing rapid growth in practical applications. This talk provides an overview of recent developments in making autonomous systems smarter, safer, more reliable, and more resilient through the integration of Guidance, Navigation, and Control (GNC) with remote sensing techniques. The presentation will also discuss recent work on autonomous control, fault detection and diagnosis, fault-tolerant control, and fault-tolerant cooperative control for autonomous systems operating under physical faults and cyber-attacks, with applications including forest-fire monitoring and smart grids.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- Speaker Bios -->
+<section id="bios">
+  <div class="container">
+
+    <h2>Speaker Bios</h2>
+
+    <!-- Kolmanovsky -->
+    <details id="bio-kolmanovsky">
+      <summary>Ilya Kolmanovsky</summary>
+
+      <p>
+        Professor Ilya V. Kolmanovsky received his Ph.D. degree in Aerospace
+        Engineering in 1995, his M.S. degree in Aerospace Engineering in
+        1993, and his M.A. degree in Mathematics in 1995, all from the
+        University of Michigan, Ann Arbor. He is presently the Pierre T.
+        Kabamba Collegiate Professor of Aerospace Engineering at the
+        University of Michigan. Before joining the University of Michigan in
+        2010, he spent nearly 15 years with Ford Research and Advanced
+        Engineering in Dearborn, Michigan. Prof. Kolmanovsky is a Fellow of IEEE, IFAC, and the U.S. National
+        Academy of Inventors, and has been elected as a member of the U.S.
+        National Academy of Engineering. He currently serves as the
+        Editor-in-Chief of IEEE Transactions on Control Systems Technology.
+        His research interests include constrained control and the control of
+        aerospace and automotive systems.
+      </p>
+    </details>
+
+    <!-- Zhang -->
+    <details id="bio-zhang">
+      <summary>Youmin Zhang</summary>
+
+      <p>
+        Dr. Youmin Zhang is currently a Professor in the Department of
+        Mechanical, Industrial and Aerospace Engineering and the Concordia
+        Institute of Aerospace Design and Innovation (CIADI) at Concordia
+        University in Montreal, Canada. His research interests include
+        monitoring, diagnosis, and physical fault/cyber-attack
+        tolerant/resilient control techniques with applications to autonomous
+        systems, smart grids, and forest-fire detection and protection under
+        the framework of cyber-physical systems. Prof. Zhang has published 12 books and over 700 journal and
+        conference papers, with more than 36,000 citations and an h-index of
+        94 according to Google Scholar. His work has been ranked globally
+        among the top specialties in aircraft systems, fault tolerance, and
+        unmanned aerial vehicles by ScholarGPS. He has consistently appeared
+        in Stanford’s World’s Top 2% Scientists list and was selected as a
+        2025 Highly Cited Researcher by Clarivate. He is a Fellow of IEEE and the Canadian Society of Mechanical
+        Engineering (CSME), and previously served as President of the
+        International Society of Intelligent Unmanned Systems. He has also
+        held editorial leadership roles for numerous journals and has served
+        extensively in conference organization for robotics, autonomous
+        systems, and control communities.
+      </p>
+    </details>
+
+    <!-- Liu -->
+    <details id="bio-liu">
+      <summary>Hugh H.T. Liu</summary>
+
+      <p>
+        Hugh H.T. Liu is a Professor at the University of Toronto Institute
+        for Aerospace Studies, where he has served on the faculty since 2000.
+        His research interests include autonomous unmanned systems,
+        cooperative and formation control, fault-tolerant control, active
+        control for advanced aircraft systems, and integrated modeling and
+        simulation. Dr. Liu currently serves as an Associate Editor of the AIAA Journal
+        of Guidance, Control, and Dynamics and the Canadian Aeronautics and
+        Space Journal. He is a Fellow of the Canadian Academy of Engineering,
+        Engineering Institute of Canada, Canadian Society of Mechanical
+        Engineers, and the Canadian Aeronautics and Space Institute (CASI),
+        and is also an Associate Fellow of AIAA. In 2021, Professor Liu received the CASI McCurdy Award in recognition
+        of his outstanding achievements in aeronautics and space research.
+      </p>
+    </details>
+
+    <!-- Jun Liu -->
+    <details id="bio-junliu">
+      <summary>Jun Liu</summary>
+
+      <p>
+        Jun Liu received the B.S. degree in Applied Mathematics from Shanghai
+        Jiao-Tong University in 2002, the M.S. degree in Mathematics from
+        Peking University in 2005, and the Ph.D. degree in Applied
+        Mathematics from the University of Waterloo in 2011. Following an
+        NSERC Postdoctoral Fellowship in Control and Dynamical Systems at
+        Caltech, he became a Lecturer in Control and Systems Engineering at
+        the University of Sheffield in 2012. He joined the Faculty of Mathematics at the University of Waterloo in
+        2015, where he is currently Professor of Applied Mathematics,
+        Director of the Hybrid Systems Laboratory, and Associate Director of
+        the Waterloo Data & Artificial Intelligence Institute. His research
+        interests include hybrid systems and control, formal methods,
+        optimization, and learning theory, with applications in robotics and
+        cyber-physical systems. Dr. Liu has received numerous honors including a Marie-Curie Career
+        Integration Grant, Canada Research Chairs, an Early Researcher Award,
+        and the CAIMS/PIMS Early Career Award. He is a senior member of IEEE
+        and has served in leadership roles for SIAM and IEEE technical
+        committees and journals.
+      </p>
+    </details>
+
+    <!-- Lopez 
+    <details id="bio-lopez">
+      <summary>Brett Lopez</summary>
+
+      <p>
+        Brett Lopez is an Assistant Professor in the Mechanical and Aerospace
+        Engineering Department at the University of California, Los Angeles
+        (UCLA). He directs the VECTR Laboratory, which focuses on developing
+        and deploying agile autonomous systems for safety-critical
+        applications. He earned his Ph.D. and S.M. degrees from MIT in autonomous systems
+        and control theory, his B.S. in Aerospace Engineering from UCLA, and
+        his A.S. in Mathematics from El Camino College. Before joining UCLA,
+        he was a postdoctoral fellow at NASA-JPL, where he served as the
+        Aerial Autonomy Lead for the DARPA Subterranean Challenge. Prof. Lopez has also contributed to DARPA’s Fast Lightweight
+        Autonomy program and currently serves as a PI for ARL’s Scalable,
+        Adaptive, and Resilient Autonomy program. He has received the UCLA
+        Faculty Career Development Award, the UCLA MAE Outstanding Teaching
+        Award, and the NSF Graduate Research Fellowship. His research
+        interests include localization and mapping, real-time trajectory
+        planning, nonlinear control and estimation, multi-agent systems, and
+        field robotics.
+      </p>
+    </details> -->
+
+    <!-- Leung -->
+    <details id="bio-leung">
+      <summary>Karen Leung</summary>
+
+      <p>
+        Karen Leung is an Assistant Professor in the William E. Boeing
+        Department of Aeronautics and Astronautics at the University of
+        Washington, where she directs the Control and Trustworthy Robotics
+        Laboratory (CTRL Lab). Her research focuses on the development of
+        safe, intelligent, and trustworthy autonomous systems operating in
+        safety-critical and human-interactive environments. Prior to joining the University of Washington, she was a Research
+        Scientist in NVIDIA’s Autonomous Vehicle Research Group, where she
+        worked on autonomous driving technologies. She received her Ph.D. and
+        M.S. degrees in Aeronautics and Astronautics from Stanford
+        University, and dual undergraduate degrees in engineering and
+        mathematics from the University of Sydney. Prof. Leung has received several honors including the NSF CAREER
+        Award, the UW–Amazon Science Hub Faculty Research Award, the
+        Qualcomm Innovation Fellowship, and the William F. Ballhaus Prize
+        for her doctoral thesis.
+      </p>
+    </details>
+
+    <!-- Wang -->
+    <details id="bio-wang">
+      <summary>Jie Wang</summary>
+
+      <p>
+        Dr. Jie (Jay) Wang is an Assistant Professor in the Department of
+        Mechanical Engineering at the University of Manitoba and Director of
+        the Robot Autonomy Lab. His research focuses on trustworthy
+        AI-enhanced autonomy for mobile robots and autonomous vehicles
+        operating in unstructured and uncertain environments. His work integrates learning-based methods with physics-based
+        modeling and control to improve adaptability and performance while
+        preserving robustness, interpretability, and safety. His current
+        research targets field-ready autonomy for agricultural and
+        cold-region/Arctic robots, and also includes assistive robotic
+        systems. Dr. Wang holds an NSERC Discovery Grant and additional provincial and
+        university funding supporting safe autonomy for field robots. His
+        work has been recognized with a Highly Cited Paper Award and a Top
+        Cited Article Award from the Journal of Field Robotics.
+      </p>
+    </details>
+
+    <!-- Chhabra -->
+    <details id="bio-chhabra">
+      <summary>Robin Chhabra</summary>
+
+      <p>
+        Robin Chhabra, Ph.D., P.Eng. (SMIEEE, MAIAA), is an Assistant
+        Professor in the Department of Mechanical, Industrial, and
+        Mechatronics Engineering at Toronto Metropolitan University, where he
+        directs the ELIXIR Lab (Embodied Learning and Intelligence for
+        eXploration and Innovative soft Robotics). He previously held a
+        Tier-II Canada Research Chair in Autonomous Space Robotics and
+        Mechatronics at Carleton University. Dr. Chhabra received his M.A.Sc. and Ph.D. degrees from the
+        University of Toronto. Prior to academia, he conducted applied
+        research at MDA Space, contributing to guidance, navigation, and
+        control systems for space robotics missions. His research lies at the intersection of geometric mechanics,
+        nonlinear control, and embodied artificial intelligence, with
+        applications to space robotics, multi-agent systems, and autonomous
+        manipulation. He currently serves as an Associate Editor for IEEE
+        Robotics and Automation Letters (RA-L).
+      </p>
+    </details>
+
+    <!-- Zhao -->
+    <details id="bio-zhao">
+      <summary>Pan Zhao</summary>
+
+      <p>
+        Dr. Pan Zhao is currently an Assistant Professor in the Department of
+        Aerospace Engineering and Mechanics at the University of Alabama. He
+        received his Ph.D. in Mechanical Engineering from the University of
+        British Columbia in 2018, and his M.Eng. and B.Eng. degrees from
+        Beihang University in 2012 and 2009, respectively. Prior to joining the University of Alabama, he was a Postdoctoral
+        Researcher at the University of Illinois Urbana-Champaign from 2018
+        to 2023. He is a recipient of the NSF CAREER Award (2026). Dr. Zhao’s research focuses on developing control and
+        decision-making algorithms for autonomous systems to ensure safe and
+        efficient operation in dynamic and uncertain environments. He is also
+        interested in the development of aerial robotic systems for
+        applications in emergency response, construction, and agriculture.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 CCTA Workshop · Hosted on GitHub Pages
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
