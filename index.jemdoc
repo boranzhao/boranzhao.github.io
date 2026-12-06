@@ -11,28 +11,31 @@ Office: 201 7th Avenue, Tom Bevill Building 1103D, Tuscaloosa, AL 35487 \n
 (205) 348-2807\n
 pan.zhao@ua.edu\n 
 
-\[[https://alabama.box.com/v/cv-pan-zhao1 CV]\] \[[https://scholar.google.com/citations?user=M5Xtd-sAAAAJ&hl=en Google scholar]\] \n
+\[[https://alabama.box.com/v/cv-pan-zhao1 CV]\] \[[https://scholar.google.com/citations?user=M5Xtd-sAAAAJ&hl=en Google scholar]\] \[[https://sites.google.com/view/ua-cal Lab website]\] \n
 ~~~
 
 == About me 
 I am an Assistant Professor in the Department of Aerospace Engineering and Mechanics at the University of Alabama, leading the [https://sites.google.com/view/ua-cal Controls and Autonomy Lab (CAL)]. Before joining UA in August 2023, I was a Postdoctoral Researcher in the Department of Mechanical Science and Engineering at the University of Illinois at Urbana-Champaign. \n\n
 
-My primary research interests lie in *control theory*,  *autonomy*, and *aerial robotics*. In particular, we develop and experimentally validate control and decision-making algorithms to ensure the safe, robust, and efficient operation of autonomous systems in dynamic and uncertain environments. We also design and deploy aerial robot systems for applications in emergency response, construction and agriculture.
+My research focuses on *control* and *autonomy* for *aerospace systems* and *aerial robotics*. We develop and experimentally validate control and decision-making algorithms that ensure the safe, robust, and efficient operation of autonomous aerospace systems in dynamic and uncertain environments. We leverage *machine learning* as a tool to enhance adaptability and performance, while retaining rigorous safety and stability guarantees. We are also interested in designing and developing aerial robot systems for applications in emergency response and infrastructure inspection and maintenance. \n\n
+
+For our group's research, members, publications, news, and open positions, please visit the [https://sites.google.com/view/ua-cal CAL website]. *Prospective students*: see [https://sites.google.com/view/ua-cal/openings Openings].
 
 == Education
 Ph.D. in Mechanical Engineering, University of British Columbia, 2018\n
 M.E. in Mechatronics Engineering, Beihang University, 2012\n
 B.E. in Automation, Beihang University, 2009\n
 
-== News #{{<font color=red><b>}} Opening {{</b></font>}} 
-- 03/2026: I am delighted and grateful to receive the [https://www.nsf.gov/awardsearch/show-award?AWD_ID=2542222 NSF CAREER Award]! My sincere thanks to the DCSD program for their support!
-- 07/2025: I served on an NSF Panel.
-- 06/25/2025: I co-organized and gave a talk for the [https://ecc25.csiefoundation.am/ workshop on Safe Control and Learning in Autonomous Systems at ECC 2025]. 
-- 10/2024: I organized and gave a talk for the [https://mecc2024.a2c2.org/tutorial-sessions/ tutorial session on Safety-Critical Control Under Uncertainties at MECC 2024]. 
-- 06/2024: I served on two NSF panels. 
-- 04/2024: I gave a talk at the [https://mwcgt2024.northwestern.edu/ 2024 Midwest Workshop on Control and Game Theory]. 
-- 02/2024: I served on an NSF panel. 
-- 01/2024: I gave a talk for the University of New Mexico ME department. 
+== Highlights
+- 2026: Received the [https://www.nsf.gov/awardsearch/show-award?AWD_ID=2542222 NSF CAREER Award].
+- 2026: Organized the [events.html CCTA 2026 Workshop on Autonomy].
+- 2025: Co-organized the [https://ecc25.csiefoundation.am/ ECC 2025 Workshop on Safe Control and Learning in Autonomous Systems].
+- 2024: Organized the [https://mecc2024.a2c2.org/tutorial-sessions/ MECC 2024 Tutorial Session on Safety-Critical Control Under Uncertainties].
 
-== Opening #{{<font color=red><b>}} Opening {{</b></font>}} 
-Check our [https://sites.google.com/view/ua-cal/openings?authuser=0 lab website] for opening positions. 
+More news on the [https://sites.google.com/view/ua-cal lab website].
+
+== Service
+- Associate Editor, ASME Journal of Dynamic Systems, Measurement, and Control (2025--present)
+- Associate Editor, IEEE Robotics and Automation Letters (2026--present)
+- Associate Editor, IEEE Conference on Control Technology and Applications (CCTA) (2025, 2026)
+- NSF proposal review panelist (2024, 2025)
